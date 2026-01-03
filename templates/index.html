@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HARAYA - Emergency Harassment Response</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Emergency Header -->
+        <header class="emergency-header">
+            <div class="header-content">
+                <h1 class="app-title">HARAYA</h1>
+                <p class="app-subtitle">Emergency Harassment Detection & Response</p>
+            </div>
+            <div class="emergency-indicator">
+                <div class="pulse-dot"></div>
+                <span>LIVE</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Quick Emergency Actions -->
+            <section class="quick-actions">
+                <button class="emergency-btn" id="emergencyBtn">
+                    <span class="btn-icon">🚨</span>
+                    <span class="btn-text">EMERGENCY HELP</span>
+                </button>
+                <div class="action-buttons">
+                    <button class="action-btn" id="shareLocationBtn">
+                        <span class="btn-icon">📍</span>
+                        <span>Share Location</span>
+                    </button>
+                    <button class="action-btn" id="contactHelpBtn">
+                        <span class="btn-icon">📞</span>
+                        <span>Get Help</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Input Section -->
+            <section class="input-section">
+                <h2>Report Harassment</h2>
+                <p class="instruction">Describe what happened, paste messages, or describe the situation:</p>
+                <div class="input-container">
+                    <textarea 
+                        id="inputText" 
+                        placeholder="Enter text here... (e.g., conversation transcript, messages, or situation description)"
+                        rows="6"
+                    ></textarea>
+                    <button id="analyzeBtn" class="analyze-btn">
+                        <span>🔍 ANALYZE NOW</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Loading State -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Analyzing for harassment patterns...</p>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results" class="results hidden">
+                <!-- Classification Card -->
+                <div class="classification-card" id="classificationCard">
+                    <div class="status-badge" id="statusBadge"></div>
+                    <h3 id="classificationTitle"></h3>
+                    <p id="classificationMessage" class="message"></p>
+                </div>
+
+                <!-- Detected Patterns -->
+                <div id="patternsSection" class="patterns-section hidden">
+                    <h3>⚠️ Detected Patterns</h3>
+                    <div id="patternsList" class="patterns-list"></div>
+                </div>
+
+                <!-- Immediate Actions -->
+                <div class="immediate-actions-section">
+                    <h3>⚡ Immediate Actions</h3>
+                    <div id="recommendationsList" class="recommendations-list"></div>
+                </div>
+
+                <!-- Emergency Contacts -->
+                <div class="emergency-contacts-section">
+                    <h3>🆘 Emergency Contacts</h3>
+                    <div class="contact-list">
+                        <a href="tel:911" class="contact-item emergency">
+                            <span class="contact-icon">🚨</span>
+                            <div class="contact-info">
+                                <strong>Emergency Services</strong>
+                                <span>911</span>
+                            </div>
+                        </a>
+                        <a href="tel:1-800-799-7233" class="contact-item">
+                            <span class="contact-icon">📞</span>
+                            <div class="contact-info">
+                                <strong>National Domestic Violence Hotline</strong>
+                                <span>1-800-799-7233</span>
+                            </div>
+                        </a>
+                        <a href="tel:1-855-484-2846" class="contact-item">
+                            <span class="contact-icon">💬</span>
+                            <div class="contact-info">
+                                <strong>Crisis Text Line</strong>
+                                <span>Text HOME to 741741</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Report Details -->
+                <div class="report-section">
+                    <h3>📋 Incident Report</h3>
+                    <div id="reportDetails" class="report-details"></div>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div id="error" class="error hidden"></div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
+
